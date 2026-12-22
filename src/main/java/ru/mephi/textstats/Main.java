@@ -8,11 +8,14 @@ import java.util.Map;
 public class Main {
 
     private static final int TOP_WORDS = 5;
+    private static final int PORT = 8080;
 
-    public static void main(String[] args) {
-        if (args.length != 1) {
-            System.out.println("Использование: java -jar text-stats.jar <файл>");
-            System.exit(1);
+    public static void main(String[] args) throws IOException {
+        if (args.length == 0) {
+            String version = System.getenv().getOrDefault("APP_VERSION", "dev");
+            new StatsServer(version).start(PORT);
+            System.out.println("Сервер запущен на порту " + PORT + ", версия " + version);
+            return;
         }
 
         TextStats stats = null;
