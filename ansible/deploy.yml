@@ -1,0 +1,26 @@
+- name: Deploy text-stats
+  hosts: server
+  gather_facts: false
+  vars:
+    app_port: 8085
+    # app_version передаётся при запуске: -e app_version=1.1.N
+    app_image: "ghcr.io/impssyn/text-stats:{{ app_version }}"
+  tasks:
+    - name: Run container
+      community.docker.docker_container:
+        name: text-stats
+        image: "{{ app_image }}"
+        state: started
+        restart_policy: unless-stopped
+        memory: 256m
+        published_ports:
+          - "{{ app_port }}:8080"
+
+    - name: Check that the new version responds
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:{{ app_port }}/health"
+        return_content: true
+      register: health
+      until: health.status == 200 and health.json.version == app_version
+      retries: 10
+      delay: 3

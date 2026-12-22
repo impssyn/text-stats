@@ -7,7 +7,8 @@ RUN mvn --batch-mode -ntp package -DskipTests
 FROM eclipse-temurin:17-jre
 WORKDIR /app
 COPY --from=build /build/target/text-stats.jar .
-COPY sample.txt .
+ARG VERSION=dev
+ENV APP_VERSION=$VERSION
+EXPOSE 8080
 USER nobody
 ENTRYPOINT ["java", "-jar", "/app/text-stats.jar"]
-CMD ["/app/sample.txt"]
