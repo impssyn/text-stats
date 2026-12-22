@@ -26,3 +26,4 @@ jobs:
         with:
           name: text-stats
           path: target/text-stats.jar
+          if-no-files-found: error

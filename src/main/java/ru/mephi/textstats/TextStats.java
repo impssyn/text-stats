@@ -2,6 +2,7 @@ package ru.mephi.textstats;
 
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 public class TextStats {
@@ -13,7 +14,7 @@ public class TextStats {
     public TextStats(List<String> lines) {
         lineCount = lines.size();
         for (String line : lines) {
-            for (String word : line.toLowerCase().split("[^\\p{L}\\p{N}]+")) {
+            for (String word : line.toLowerCase(Locale.ROOT).split("[^\\p{L}\\p{N}]+")) {
                 if (!word.isEmpty()) {
                     wordCount++;
                     frequencies.merge(word, 1, Integer::sum);
